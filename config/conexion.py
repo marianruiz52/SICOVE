@@ -1,22 +1,38 @@
 import pyodbc
 
 
-servidor = r'MARIAN\SQLEXPRESS'  
-base_datos = 'SICOVE_BD'
+class Conexion:
 
-try:
-    conexion = pyodbc.connect(
-        f"DRIVER={{SQL Server}};"
-        f"SERVER={servidor};"
-        f"DATABASE={base_datos};"
-        f"Trusted_Connection=yes;"
-        f"TrustServerCertificate=yes;" 
-    )
-    print("¡Conexión exitosa a la base de datos de Marian!")
-    
-    # Cerramos la conexión
-    conexion.close()
 
-except pyodbc.Error as ex:
-    print("Ocurrió un error al conectar con SQL Server:")
-    print(ex)
+    def conectar(self):
+
+        try:
+
+            servidor = r'DESKTOP-US9C69J'
+            base_datos = 'SICOVE_BD'
+
+
+            conexion = pyodbc.connect(
+
+                f"DRIVER={{ODBC Driver 17 for SQL Server}};"
+                f"SERVER={servidor};"
+                f"DATABASE={base_datos};"
+                f"Trusted_Connection=yes;"
+                f"Encrypt=yes;"
+                f"TrustServerCertificate=yes;"
+                f"MARS_Connection=no;"
+                f"Connection Timeout=30;"
+
+            )
+
+
+            return conexion
+
+
+
+        except pyodbc.Error as error:
+
+            print("Error al conectar con SQL Server:")
+            print(error)
+
+            return None
